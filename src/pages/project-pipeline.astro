@@ -1,0 +1,584 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PipelineHeader from '../components/PipelineHeader.astro';
+---
+
+<Layout title="project-pipeline | SpriteLab" description="Track animation projects from source to final frames.">
+	<PipelineHeader page="project-pipeline" showProjects={false} />
+
+	<main class="pipe-page">
+		<h1>project-pipeline</h1>
+
+		<section class="project-strip-wrap" aria-label="Projects">
+			<div class="project-strip" data-project-strip></div>
+			<div class="create-actions">
+				<button class="new-project focus-ring" type="button" data-new-project><i class="ph ph-plus" aria-hidden="true"></i><span>New project</span></button>
+				<button class="new-cycle focus-ring" type="button" data-new-cycle><i class="ph ph-plus-circle" aria-hidden="true"></i><span>New cycle</span></button>
+			</div>
+		</section>
+
+		<section class="pipeline-workspace" data-workspace hidden>
+			<header class="workspace-head">
+				<div>
+					<p class="workspace-kicker">Selected project</p>
+					<h2 class="project-name" data-project-name></h2>
+				</div>
+				<button class="delete-project focus-ring" type="button" data-delete-project title="Delete selected cycle">
+					<i class="ph ph-trash" aria-hidden="true"></i>
+					<span>Delete cycle</span>
+				</button>
+			</header>
+
+			<div class="pipe-stack" data-pipe-stack></div>
+
+			<button class="add-pipe focus-ring" type="button" data-add-pipe>
+				<i class="ph ph-plus-circle" aria-hidden="true"></i>
+				<span>Add pipe</span>
+			</button>
+		</section>
+
+		<section class="empty-state" data-empty-state>
+			<i class="ph ph-flow-arrow" aria-hidden="true"></i>
+			<p>Create a project, then add its source and every transformation down to the final frames.</p>
+			<button class="new-project focus-ring" type="button" data-empty-new>New project</button>
+		</section>
+	</main>
+
+	<dialog class="pipe-dialog" data-project-dialog>
+		<form method="dialog" data-project-form>
+			<div class="dialog-head">
+				<div>
+					<p class="dialog-kicker">New pipeline</p>
+					<h2>Create project</h2>
+				</div>
+				<button class="icon-button focus-ring" type="button" data-close-dialog aria-label="Close"><i class="ph ph-x"></i></button>
+			</div>
+			<label>
+				<span>Project name</span>
+				<input class="text-input focus-ring" name="name" required placeholder="farmer-boy · idle" autocomplete="off" />
+			</label>
+			<div class="dialog-actions">
+				<button class="secondary-button focus-ring" type="button" data-close-dialog>Cancel</button>
+				<button class="primary-button focus-ring" type="submit" value="create">Create project</button>
+			</div>
+		</form>
+	</dialog>
+
+	<dialog class="pipe-dialog" data-cycle-dialog>
+		<form method="dialog" data-cycle-form>
+			<div class="dialog-head"><div><p class="dialog-kicker">Animation folder</p><h2>Create cycle</h2></div><button class="icon-button focus-ring" type="button" data-close-dialog aria-label="Close"><i class="ph ph-x"></i></button></div>
+			<label><span>Project</span><select class="text-input focus-ring" name="project" required></select></label>
+			<label><span>Cycle name</span><input class="text-input focus-ring" name="name" required placeholder="idle, walk, attack…" autocomplete="off" /></label>
+			<p class="folder-note">Creates stage1 - frames-sheet, stage2 - unpivoted frames, and stage3 - pivoted frames.</p>
+			<div class="dialog-actions"><button class="secondary-button focus-ring" type="button" data-close-dialog>Cancel</button><button class="primary-button focus-ring" type="submit" value="create">Create cycle</button></div>
+		</form>
+	</dialog>
+
+	<dialog class="pipe-dialog pipe-source-dialog" data-pipe-dialog>
+		<form method="dialog" data-pipe-form>
+			<div class="dialog-head">
+				<div>
+					<p class="dialog-kicker">Manual stage</p>
+					<h2 data-pipe-dialog-title>Add pipe</h2>
+				</div>
+				<button class="icon-button focus-ring" type="button" data-close-dialog aria-label="Close"><i class="ph ph-x"></i></button>
+			</div>
+
+			<label>
+				<span>Stage name <small>(optional)</small></span>
+				<input class="text-input focus-ring" name="label" placeholder="Source, Cropped, Pivoted frames…" autocomplete="off" />
+			</label>
+
+			<fieldset>
+				<legend>Pipe value</legend>
+				<div class="type-grid">
+					<label class="type-option"><input type="radio" name="type" value="link" checked /><i class="ph ph-link"></i><span>Link</span></label>
+					<label class="type-option"><input type="radio" name="type" value="image" /><i class="ph ph-image"></i><span>Image</span></label>
+					<label class="type-option"><input type="radio" name="type" value="video" /><i class="ph ph-film-strip"></i><span>Video / GIF</span></label>
+					<label class="type-option"><input type="radio" name="type" value="directory" /><i class="ph ph-folder-open"></i><span>Directory</span></label>
+				</div>
+			</fieldset>
+
+			<label data-link-field>
+				<span>URL</span>
+				<input class="text-input focus-ring" type="url" name="url" placeholder="https://…" />
+			</label>
+			<div class="pick-row" data-file-field hidden>
+				<input type="file" name="file" accept="image/*,video/*,.gif" hidden />
+				<button class="secondary-button focus-ring" type="button" data-pick-file><i class="ph ph-upload-simple"></i> Choose file</button>
+				<span data-file-name>No file chosen</span>
+			</div>
+			<div class="pick-row" data-directory-field hidden>
+				<button class="secondary-button focus-ring" type="button" data-pick-directory><i class="ph ph-folder-open"></i> Choose directory</button>
+				<span data-directory-name>No directory chosen</span>
+			</div>
+
+			<div class="dialog-actions">
+				<button class="secondary-button focus-ring" type="button" data-close-dialog>Cancel</button>
+				<button class="primary-button focus-ring" type="submit" value="add" data-pipe-submit>Add pipe</button>
+			</div>
+		</form>
+	</dialog>
+
+	<script is:inline>
+		(() => {
+			const STORAGE_KEY = 'spriteanim-project-pipelines-v1';
+			const DB_NAME = 'spriteanim-pipeline-files';
+			const HANDLE_DB = 'spriteanim-v2-handles';
+			const STAGES = ['stage1 - frames-sheet', 'stage2 - unpivoted frames', 'stage3 - pivoted frames'];
+			const PROJECT_KEY = 'spriteanim-projects';
+			const ACTIVE_PROJECT_KEY = 'spriteanim-active-project';
+			const ACTIVE_CYCLE_KEY = 'spriteanim-active-cycle';
+
+			const strip = document.querySelector('[data-project-strip]');
+			const workspace = document.querySelector('[data-workspace]');
+			const emptyState = document.querySelector('[data-empty-state]');
+			const stack = document.querySelector('[data-pipe-stack]');
+			const nameInput = document.querySelector('[data-project-name]');
+			const projectDialog = document.querySelector('[data-project-dialog]');
+			const projectForm = document.querySelector('[data-project-form]');
+			const cycleDialog = document.querySelector('[data-cycle-dialog]');
+			const cycleForm = document.querySelector('[data-cycle-form]');
+			const pipeDialog = document.querySelector('[data-pipe-dialog]');
+			const pipeForm = document.querySelector('[data-pipe-form]');
+			let projects = loadPipelines();
+			let projectNames = loadProjectNames();
+			let activeId = projects[0]?.id || '';
+			let activeProjectName = localStorage.getItem(ACTIVE_PROJECT_KEY) || projectNames[0] || '';
+			let animationRoot = null;
+			let objectUrls = [];
+			let pendingDirectory = null;
+			let pendingClipboardFile = null;
+			let editingPipeId = '';
+
+			function loadPipelines() {
+				try {
+					const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+					return Array.isArray(saved) ? saved.map((item) => normalizePipeline(item)).filter(Boolean) : [];
+				} catch { return []; }
+			}
+
+			function normalizePipeline(item) {
+				if (!item || !Array.isArray(item.pipes)) return null;
+				if (item.project && item.cycle) return item;
+				const parts = String(item.name || '').split(/\s*[·/]\s*/);
+				if (parts.length < 2) return null;
+				return { ...item, project: slug(parts[0]), cycle: slug(parts.slice(1).join('-')) };
+			}
+			function loadProjectNames() {
+				try { const value = JSON.parse(localStorage.getItem(PROJECT_KEY) || '[]'); return Array.isArray(value) ? value.map(slug).filter(Boolean) : []; } catch { return []; }
+			}
+			const slug = (value) => String(value || '').trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+			function save() { localStorage.setItem(STORAGE_KEY, JSON.stringify(projects)); }
+			const activeProject = () => projects.find((project) => project.id === activeId);
+			const uid = (prefix) => `${prefix}-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+			const iconFor = (type) => ({ link: 'ph-link', image: 'ph-image', video: 'ph-film-strip', directory: 'ph-folder-open' }[type] || 'ph-file');
+			const pipelineId = (project, cycle, sequence = '') => `${project}::${cycle}::${sequence || '__direct__'}`;
+
+			function openHandleDb() {
+				return new Promise((resolve, reject) => {
+					const request = indexedDB.open(HANDLE_DB, 1);
+					request.onupgradeneeded = () => { if (!request.result.objectStoreNames.contains('handles')) request.result.createObjectStore('handles'); };
+					request.onsuccess = () => resolve(request.result); request.onerror = () => reject(request.error);
+				});
+			}
+			async function getSavedRoot() {
+				try {
+					const db = await openHandleDb();
+					const handle = await new Promise((resolve, reject) => { const request = db.transaction('handles').objectStore('handles').get('spriteanim-root-handle'); request.onsuccess = () => resolve(request.result || null); request.onerror = () => reject(request.error); });
+					db.close(); return handle;
+				} catch { return null; }
+			}
+			async function saveRoot(handle) {
+				const db = await openHandleDb();
+				await new Promise((resolve, reject) => { const tx = db.transaction('handles', 'readwrite'); tx.objectStore('handles').put(handle, 'spriteanim-root-handle'); tx.oncomplete = resolve; tx.onerror = () => reject(tx.error); });
+				db.close();
+			}
+			async function ensureRoot(write = false) {
+				if (animationRoot) return animationRoot;
+				let base = await getSavedRoot();
+				if (base) {
+					let permission = await base.queryPermission({ mode: write ? 'readwrite' : 'read' });
+					if (permission !== 'granted') permission = await base.requestPermission({ mode: write ? 'readwrite' : 'read' });
+					if (permission === 'granted') animationRoot = await base.getDirectoryHandle('anim-projects', { create: write });
+				}
+				if (!animationRoot && write && window.showDirectoryPicker) {
+					base = await window.showDirectoryPicker({ mode: 'readwrite' }); await saveRoot(base); animationRoot = await base.getDirectoryHandle('anim-projects', { create: true });
+				}
+				return animationRoot;
+			}
+			async function directoryNames(handle) {
+				const names = []; for await (const entry of handle.values()) if (entry.kind === 'directory' && !entry.name.startsWith('.') && !entry.name.startsWith('_')) names.push(entry.name);
+				return names.sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }));
+			}
+			async function imageFiles(handle) {
+				const files = [];
+				for await (const entry of handle.values()) if (entry.kind === 'file' && /\.(png|webp|jpe?g|gif|avif)$/i.test(entry.name)) files.push(await entry.getFile());
+				return files.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' }));
+			}
+			async function syncFolders() {
+				const root = await ensureRoot(false); if (!root) { render(); return; }
+				const diskProjects = await directoryNames(root); projectNames = diskProjects;
+				const discovered = [];
+				for (const project of diskProjects) {
+					const projectHandle = await root.getDirectoryHandle(project);
+					for (const cycle of await directoryNames(projectHandle)) {
+						const cycleHandle = await projectHandle.getDirectoryHandle(cycle);
+						let stage3;
+						try { stage3 = await cycleHandle.getDirectoryHandle('stage3 - pivoted frames'); } catch { continue; }
+						const versions = await directoryNames(stage3); versions.sort((a, b) => b.localeCompare(a, undefined, { numeric: true, sensitivity: 'base' }));
+						for (const sequence of versions) {
+							const files = await imageFiles(await stage3.getDirectoryHandle(sequence)); if (!files.length) continue;
+							const id = pipelineId(project, cycle, sequence);
+							const exact = projects.find((item) => item.id === id || (item.project === project && item.cycle === cycle && item.sequence === sequence));
+							const legacy = projects.find((item) => item.project === project && item.cycle === cycle && !item.sequence && !discovered.some((found) => found.project === project && found.cycle === cycle));
+							discovered.push({ ...(exact || legacy || {}), id, project, cycle, sequence, name: `${project} · ${cycle} · ${sequence}`, pipes: [...(exact?.pipes || legacy?.pipes || [])], cycleHandle, previewFile: files[0], frameCount: files.length });
+						}
+						const directFiles = await imageFiles(stage3);
+						if (directFiles.length) {
+							const id = pipelineId(project, cycle);
+							const exact = projects.find((item) => item.id === id || (item.project === project && item.cycle === cycle && item.sequence === ''));
+							const legacy = projects.find((item) => item.project === project && item.cycle === cycle && !item.sequence && !discovered.some((found) => found.project === project && found.cycle === cycle));
+							discovered.push({ ...(exact || legacy || {}), id, project, cycle, sequence: '', name: `${project} · ${cycle} · stage3 - pivoted frames`, pipes: [...(exact?.pipes || legacy?.pipes || [])], cycleHandle, previewFile: directFiles[0], frameCount: directFiles.length });
+						}
+					}
+				}
+				projects = discovered;
+				if (!activeProjectName || !diskProjects.includes(activeProjectName)) activeProjectName = diskProjects[0] || '';
+				if (!activeId || !projects.some((item) => item.id === activeId)) activeId = projects.find((item) => item.project === activeProjectName)?.id || projects[0]?.id || '';
+				localStorage.setItem(PROJECT_KEY, JSON.stringify(projectNames)); save(); render();
+			}
+
+			const openDb = () => new Promise((resolve, reject) => {
+				const request = indexedDB.open(DB_NAME, 1);
+				request.onupgradeneeded = () => request.result.createObjectStore('values');
+				request.onsuccess = () => resolve(request.result);
+				request.onerror = () => reject(request.error);
+			});
+			async function putValue(id, value) {
+				const db = await openDb();
+				await new Promise((resolve, reject) => {
+					const tx = db.transaction('values', 'readwrite');
+					tx.objectStore('values').put(value, id);
+					tx.oncomplete = resolve;
+					tx.onerror = () => reject(tx.error);
+				});
+			}
+			async function getValue(id) {
+				try {
+					const db = await openDb();
+					return await new Promise((resolve, reject) => {
+						const request = db.transaction('values').objectStore('values').get(id);
+						request.onsuccess = () => resolve(request.result || null);
+						request.onerror = () => reject(request.error);
+					});
+				} catch { return null; }
+			}
+
+			function revokeUrls() {
+				objectUrls.forEach((url) => URL.revokeObjectURL(url));
+				objectUrls = [];
+			}
+
+			function checker(node) { node.classList.add('checker'); return node; }
+			function mediaFrame(className = '') {
+				const frame = checker(document.createElement('div'));
+				frame.className += ` ${className}`;
+				return frame;
+			}
+
+			async function firstImageInDirectory(handle, recursive = false) {
+				if (!handle?.values) return null;
+				const entries = []; const folders = [];
+				for await (const entry of handle.values()) {
+					if (entry.kind === 'file' && /\.(png|webp|jpe?g|gif|avif)$/i.test(entry.name)) entries.push(entry);
+					else if (recursive && entry.kind === 'directory') folders.push(entry);
+				}
+				entries.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+				if (entries[0]) return entries[0].getFile();
+				folders.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+				for (const folder of folders) { const file = await firstImageInDirectory(folder, true); if (file) return file; }
+				return null;
+			}
+
+			async function resolvePreview(pipe) {
+				if (!pipe) return null;
+				if (pipe.type === 'link' && /\.(png|webp|jpe?g|gif|avif)(\?.*)?$/i.test(pipe.value || '')) return pipe.value;
+				const stored = await getValue(pipe.id);
+				if (stored instanceof File) {
+					const url = URL.createObjectURL(stored); objectUrls.push(url); return url;
+				}
+				if (stored?.kind === 'directory') {
+					const file = await firstImageInDirectory(stored);
+					if (file) { const url = URL.createObjectURL(file); objectUrls.push(url); return url; }
+				}
+				return null;
+			}
+
+			async function renderThumb(project, button) {
+				const finalPipe = [...project.pipes].reverse().find(Boolean);
+				let src = await resolvePreview(finalPipe);
+				if (!src && project.previewFile) { src = URL.createObjectURL(project.previewFile); objectUrls.push(src); }
+				if (!src && project.cycleHandle) {
+					for (const stage of [...STAGES].reverse()) { try { const file = await firstImageInDirectory(await project.cycleHandle.getDirectoryHandle(stage), true); if (file) { src = URL.createObjectURL(file); objectUrls.push(src); break; } } catch {} }
+				}
+				const frame = button.querySelector('.project-preview');
+				if (src) {
+					const img = document.createElement('img'); img.src = src; img.alt = '';
+					img.addEventListener('error', () => { const icon = document.createElement('i'); icon.className = `ph ${iconFor(finalPipe?.type)}`; frame.replaceChildren(icon); }, { once: true });
+					frame.replaceChildren(img);
+				} else {
+					const icon = document.createElement('i'); icon.className = `ph ${iconFor(finalPipe?.type || 'image')}`; frame.replaceChildren(icon);
+				}
+			}
+
+			async function renderPipePreview(pipe, frame) {
+				const src = await resolvePreview(pipe);
+				if (src) {
+					if (pipe.type === 'video') {
+						const video = document.createElement('video'); video.src = src; video.muted = true; video.loop = true; video.autoplay = true; frame.append(video);
+					} else {
+						const img = document.createElement('img'); img.src = src; img.alt = pipe.fileName || pipe.label;
+						img.addEventListener('error', () => { const icon = document.createElement('i'); icon.className = `ph ${iconFor(pipe.type)}`; frame.replaceChildren(icon); }, { once: true });
+						frame.append(img);
+					}
+				} else {
+					const icon = document.createElement('i'); icon.className = `ph ${iconFor(pipe.type)}`; frame.append(icon);
+				}
+			}
+
+			function movePipe(pipeId, direction) {
+				const project = activeProject();
+				const index = project.pipes.findIndex((pipe) => pipe.id === pipeId);
+				const next = index + direction;
+				if (next < 0 || next >= project.pipes.length) return;
+				[project.pipes[index], project.pipes[next]] = [project.pipes[next], project.pipes[index]];
+				save(); render();
+			}
+
+			async function render() {
+				revokeUrls();
+				const project = activeProject();
+				strip.replaceChildren();
+				projects.forEach((item) => {
+					const button = document.createElement('button');
+					button.type = 'button'; button.className = 'project-card focus-ring';
+					button.dataset.active = String(item.id === activeId);
+					button.setAttribute('aria-pressed', String(item.id === activeId));
+					button.innerHTML = `<span class="project-preview checker"></span><span class="project-card-name"></span><span class="project-card-count"></span>`;
+					button.querySelector('.project-card-name').textContent = item.name;
+					const frames = Number.isFinite(item.frameCount) ? `${item.frameCount} frame${item.frameCount === 1 ? '' : 's'} · ` : '';
+					button.querySelector('.project-card-count').textContent = `${frames}${item.pipes.length} pipe${item.pipes.length === 1 ? '' : 's'}`;
+					button.addEventListener('click', () => { activeId = item.id; activeProjectName = item.project; localStorage.setItem(ACTIVE_PROJECT_KEY, item.project); const cycles = JSON.parse(localStorage.getItem(ACTIVE_CYCLE_KEY) || '{}'); cycles[item.project] = item.cycle; localStorage.setItem(ACTIVE_CYCLE_KEY, JSON.stringify(cycles)); render(); });
+					strip.append(button); void renderThumb(item, button);
+				});
+
+				emptyState.hidden = !!project;
+				workspace.hidden = !project;
+				if (!project) return;
+				nameInput.textContent = project.name;
+				stack.replaceChildren();
+
+				if (!project.pipes.length) {
+					const empty = document.createElement('p'); empty.className = 'stack-empty'; empty.textContent = 'No pipes yet. Add the source first.'; stack.append(empty);
+					return;
+				}
+
+				project.pipes.forEach((pipe, index) => {
+					if (index) { const connector = document.createElement('div'); connector.className = 'pipe-connector'; connector.innerHTML = '<i class="ph ph-arrow-down"></i>'; stack.append(connector); }
+					const card = document.createElement('article'); card.className = 'pipe-card';
+					const preview = mediaFrame('pipe-preview');
+					const copy = document.createElement('div'); copy.className = 'pipe-copy';
+					const stage = document.createElement('span'); stage.className = 'stage-number'; stage.textContent = `Stage ${index + 1}`;
+					const title = document.createElement('h2'); title.textContent = pipe.label;
+					const value = document.createElement(pipe.type === 'link' ? 'a' : 'p'); value.className = 'pipe-value'; value.textContent = pipe.value || pipe.fileName || 'Manual value';
+					if (pipe.type === 'link') { value.href = pipe.value; value.target = '_blank'; value.rel = 'noreferrer'; }
+					copy.append(stage, title, value);
+					const actions = document.createElement('div'); actions.className = 'pipe-actions';
+					const edit = document.createElement('button'); edit.type = 'button'; edit.className = 'icon-button focus-ring'; edit.title = 'Edit pipe'; edit.setAttribute('aria-label', `Edit ${pipe.label}`); edit.innerHTML = '<i class="ph ph-pencil-simple"></i>'; edit.addEventListener('click', () => void openPipeDialog(pipe)); actions.append(edit);
+					[['ph-arrow-up', -1, 'Move up'], ['ph-arrow-down', 1, 'Move down']].forEach(([icon, direction, label]) => {
+						const button = document.createElement('button'); button.type = 'button'; button.className = 'icon-button focus-ring'; button.title = label; button.innerHTML = `<i class="ph ${icon}"></i>`; button.disabled = direction < 0 ? index === 0 : index === project.pipes.length - 1; button.addEventListener('click', () => movePipe(pipe.id, direction)); actions.append(button);
+					});
+					const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'icon-button danger focus-ring'; remove.title = 'Remove pipe'; remove.innerHTML = '<i class="ph ph-trash"></i>'; remove.addEventListener('click', () => { project.pipes = project.pipes.filter((item) => item.id !== pipe.id); save(); render(); }); actions.append(remove);
+					card.append(preview, copy, actions); stack.append(card); void renderPipePreview(pipe, preview);
+				});
+			}
+
+			function openProjectDialog() { projectForm.reset(); projectDialog.showModal(); projectForm.elements.name.focus(); }
+			document.querySelectorAll('[data-new-project], [data-empty-new]').forEach((button) => button.addEventListener('click', openProjectDialog));
+			projectForm.addEventListener('submit', async (event) => {
+				if (event.submitter?.value !== 'create') return;
+				event.preventDefault();
+				const name = slug(new FormData(projectForm).get('name')); if (!name) return;
+				try { const root = await ensureRoot(true); await root.getDirectoryHandle(name, { create: true }); activeProjectName = name; localStorage.setItem(ACTIVE_PROJECT_KEY, name); projectDialog.close(); await syncFolders(); openCycleDialog(name); } catch (error) { if (error?.name !== 'AbortError') alert(`Could not create project folder: ${error?.message || error}`); }
+			});
+
+			document.querySelector('[data-delete-project]').addEventListener('click', () => {
+				const project = activeProject(); if (!project || !confirm(`Delete cycle "${project.cycle}" and its pipeline?`)) return;
+				void (async () => { try { const root = await ensureRoot(true); const folder = await root.getDirectoryHandle(project.project); await folder.removeEntry(project.cycle, { recursive: true }); projects = projects.filter((item) => item.id !== project.id); activeId = ''; save(); await syncFolders(); } catch (error) { alert(`Could not delete cycle: ${error?.message || error}`); } })();
+			});
+
+			function openCycleDialog(project = activeProjectName) {
+				cycleForm.reset(); const select = cycleForm.elements.project; select.replaceChildren(...projectNames.map((name) => { const option = document.createElement('option'); option.value = name; option.textContent = name; option.selected = name === project; return option; }));
+				if (!projectNames.length) { openProjectDialog(); return; } cycleDialog.showModal(); cycleForm.elements.name.focus();
+			}
+			document.querySelector('[data-new-cycle]').addEventListener('click', () => openCycleDialog());
+			cycleForm.addEventListener('submit', async (event) => {
+				if (event.submitter?.value !== 'create') return; event.preventDefault(); const data = new FormData(cycleForm); const project = slug(data.get('project')); const cycle = slug(data.get('name')); if (!project || !cycle) return;
+				try { const root = await ensureRoot(true); const projectHandle = await root.getDirectoryHandle(project, { create: true }); const cycleHandle = await projectHandle.getDirectoryHandle(cycle, { create: true }); for (const stage of STAGES) await cycleHandle.getDirectoryHandle(stage, { create: true }); activeProjectName = project; activeId = ''; localStorage.setItem(ACTIVE_PROJECT_KEY, project); cycleDialog.close(); await syncFolders(); } catch (error) { if (error?.name !== 'AbortError') alert(`Could not create cycle folder: ${error?.message || error}`); }
+			});
+			document.querySelectorAll('[data-close-dialog]').forEach((button) => button.addEventListener('click', () => button.closest('dialog')?.close()));
+
+			const typeInputs = Array.from(pipeForm.elements.type);
+			const linkField = pipeForm.querySelector('[data-link-field]');
+			const fileField = pipeForm.querySelector('[data-file-field]');
+			const directoryField = pipeForm.querySelector('[data-directory-field]');
+			function applyType(type) { linkField.hidden = type !== 'link'; fileField.hidden = !['image', 'video'].includes(type); directoryField.hidden = type !== 'directory'; }
+			typeInputs.forEach((input) => input.addEventListener('change', () => {
+				applyType(input.value);
+				if (input.value !== 'directory') void readClipboard(input.value);
+			}));
+			async function readClipboard(expectedType = '') {
+				pendingClipboardFile = null;
+				try {
+					if (expectedType === 'link') pipeForm.elements.url.placeholder = 'Checking clipboard…';
+					if (['image', 'video'].includes(expectedType)) pipeForm.querySelector('[data-file-name]').textContent = 'Checking clipboard…';
+					const clipboardItems = navigator.clipboard?.read
+						? await Promise.race([navigator.clipboard.read(), new Promise((resolve) => setTimeout(() => resolve([]), 700))])
+						: [];
+					for (const item of clipboardItems) {
+						const mediaType = item.types.find((type) => expectedType === 'image'
+							? type.startsWith('image/') && type !== 'image/gif'
+							: expectedType === 'video'
+								? type.startsWith('video/') || type === 'image/gif'
+								: type.startsWith('image/') || type.startsWith('video/'));
+						if (mediaType) { const blob = await item.getType(mediaType); pendingClipboardFile = new File([blob], `clipboard-${Date.now()}.${mediaType.split('/')[1].replace('jpeg', 'jpg')}`, { type: mediaType }); const type = mediaType.startsWith('video/') || mediaType === 'image/gif' ? 'video' : 'image'; pipeForm.elements.type.value = type; applyType(type); pipeForm.querySelector('[data-file-name]').textContent = `${pendingClipboardFile.name} (from clipboard)`; return; }
+					}
+					const text = navigator.clipboard?.readText
+						? String(await Promise.race([navigator.clipboard.readText(), new Promise((resolve) => setTimeout(() => resolve(''), 700))])).trim()
+						: '';
+					if ((!expectedType || expectedType === 'link') && text && /^https?:\/\//i.test(text)) { pipeForm.elements.type.value = 'link'; pipeForm.elements.url.value = text; applyType('link'); return; }
+				} catch {}
+				finally {
+					pipeForm.elements.url.placeholder = 'https://…';
+					if (['image', 'video'].includes(expectedType) && !pendingClipboardFile) pipeForm.querySelector('[data-file-name]').textContent = 'No compatible clipboard file found';
+				}
+			}
+			async function openPipeDialog(pipe = null) {
+				pipeForm.reset(); pendingDirectory = null; pendingClipboardFile = null; editingPipeId = pipe?.id || '';
+				pipeForm.querySelector('[data-file-name]').textContent = 'No file chosen'; pipeForm.querySelector('[data-directory-name]').textContent = 'No directory chosen';
+				document.querySelector('[data-pipe-dialog-title]').textContent = pipe ? 'Edit pipe' : 'Add pipe'; document.querySelector('[data-pipe-submit]').textContent = pipe ? 'Save changes' : 'Add pipe';
+				if (pipe) { pipeForm.elements.label.value = pipe.label; pipeForm.elements.type.value = pipe.type; pipeForm.elements.url.value = pipe.value || ''; pipeForm.querySelector('[data-file-name]').textContent = pipe.fileName || 'No file chosen'; applyType(pipe.type); } else { applyType('link'); }
+				pipeDialog.showModal(); pipeForm.elements.label.focus(); if (!pipe) void readClipboard('link');
+			}
+			document.querySelector('[data-add-pipe]').addEventListener('click', () => void openPipeDialog());
+			const fileInput = pipeForm.elements.file;
+			pipeDialog.addEventListener('paste', (event) => {
+				const selectedType = pipeForm.elements.type.value;
+				if (!['image', 'video'].includes(selectedType)) return;
+				const file = [...(event.clipboardData?.files || [])].find((item) => selectedType === 'image' ? item.type.startsWith('image/') && item.type !== 'image/gif' : item.type.startsWith('video/') || item.type === 'image/gif');
+				if (!file) return;
+				pendingClipboardFile = file;
+				pipeForm.querySelector('[data-file-name]').textContent = `${file.name || 'clipboard-file'} (from clipboard)`;
+				event.preventDefault();
+			});
+			pipeForm.querySelector('[data-pick-file]').addEventListener('click', () => fileInput.click());
+			fileInput.addEventListener('change', () => { pipeForm.querySelector('[data-file-name]').textContent = fileInput.files[0]?.name || 'No file chosen'; });
+			pipeForm.querySelector('[data-pick-directory]').addEventListener('click', async () => {
+				if (!window.showDirectoryPicker) { pipeForm.querySelector('[data-directory-name]').textContent = 'Directory picker unavailable'; return; }
+				try { pendingDirectory = await window.showDirectoryPicker({ mode: 'read' }); pipeForm.querySelector('[data-directory-name]').textContent = pendingDirectory.name; } catch (error) { if (error.name !== 'AbortError') pipeForm.querySelector('[data-directory-name]').textContent = 'Could not open directory'; }
+			});
+			pipeForm.addEventListener('submit', async (event) => {
+				if (event.submitter?.value !== 'add') return;
+				event.preventDefault();
+				const data = new FormData(pipeForm); const type = data.get('type'); let label = data.get('label')?.toString().trim();
+				const existing = editingPipeId ? activeProject()?.pipes.find((item) => item.id === editingPipeId) : null; const id = existing?.id || uid('pipe'); const file = fileInput.files[0] || pendingClipboardFile;
+				const value = type === 'link' ? data.get('url')?.toString().trim() : '';
+				if (!label) {
+					if (type === 'link') { try { label = new URL(value).hostname.replace(/^www\./, '') || 'Link'; } catch { label = 'Link'; } }
+					else if (type === 'directory') label = pendingDirectory?.name || existing?.fileName || 'Directory';
+					else label = (file?.name || existing?.fileName || (type === 'video' ? 'Video / GIF' : 'Image')).replace(/\.[^.]+$/, '');
+				}
+				const pipe = { id, label, type, value, fileName: type === 'directory' ? pendingDirectory?.name : file?.name };
+				if (type === 'link' && !pipe.value) { pipeForm.elements.url.focus(); return; }
+				if (['image', 'video'].includes(type) && !file && !existing?.fileName) { fileInput.click(); return; }
+				if (type === 'directory' && !pendingDirectory && existing?.type !== 'directory') return;
+				if (!file && existing?.fileName) pipe.fileName = existing.fileName; if (!pendingDirectory && existing?.type === 'directory') pipe.fileName = existing.fileName;
+				if (file) await putValue(id, file); if (pendingDirectory) await putValue(id, pendingDirectory);
+				if (existing) Object.assign(existing, pipe); else activeProject().pipes.push(pipe); save(); editingPipeId = ''; pipeDialog.close(); render();
+			});
+
+			render(); void syncFolders();
+		})();
+	</script>
+
+	<style is:global>
+		.pipe-page { min-height: calc(100vh - 4rem); background: #f7f9f7; color: #171917; padding: 2.25rem clamp(1rem, 4vw, 4rem) 5rem; }
+		.pipe-page > h1 { width: min(100%, 96rem); margin: 0 auto 1.6rem; font-size: clamp(1.75rem, 3vw, 2.7rem); line-height: 1; letter-spacing: -0.045em; }
+		.project-strip-wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.8rem; width: min(100%, 96rem); margin: 0 auto; }
+		.project-strip { display: flex; gap: 0.75rem; min-width: 0; overflow-x: auto; padding: 0.15rem 0.1rem 0.75rem; scrollbar-color: #bcc2bc transparent; }
+		.project-card { position: relative; flex: 0 0 14rem; overflow: hidden; border: 1px solid #d9ded9; border-radius: 0.7rem; background: #fff; padding: 0; text-align: left; box-shadow: 0 1px 2px rgba(20,24,20,.05); }
+		.project-card[data-active="true"] { border-color: #74a900; box-shadow: 0 0 0 2px #a8ee19; }
+		.project-preview { display: grid; height: 8rem; place-items: center; border-bottom: 1px solid #e1e5e1; color: #6a716a; font-size: 2.2rem; }
+		.project-preview img, .pipe-preview img, .pipe-preview video { width: 100%; height: 100%; object-fit: contain; }
+		.project-card-name, .project-card-count { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+		.project-card-name { padding: 0.62rem 0.75rem 0.08rem; font-size: 0.8rem; font-weight: 800; }
+		.project-card-count { padding: 0 0.75rem 0.65rem; color: #747b74; font-family: var(--font-mono); font-size: 0.65rem; }
+		.checker { background-color: #fff; background-image: linear-gradient(45deg,#e9ece9 25%,transparent 25%),linear-gradient(-45deg,#e9ece9 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#e9ece9 75%),linear-gradient(-45deg,transparent 75%,#e9ece9 75%); background-position: 0 0,0 8px,8px -8px,-8px 0; background-size: 16px 16px; }
+		.new-project, .new-cycle, .add-pipe, .primary-button, .secondary-button, .delete-project { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; border-radius: .5rem; font-weight: 800; }
+		.create-actions { display: grid; align-content: start; gap: .4rem; }
+		.new-project, .new-cycle { min-height: 2.35rem; padding: .45rem .75rem; white-space: nowrap; font-size: .72rem; }
+		.new-project { border: 1px solid #171917; background: #171917; color: #fff; }
+		.new-cycle { border: 1px solid #bfc6bf; background: #fff; color: #303630; }
+		.new-cycle:hover { border-color: #74a900; background: #f4ffe2; }
+		.pipeline-workspace { width: min(100%, 68rem); margin: 2.3rem auto 0; }
+		.workspace-head { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+		.workspace-kicker, .dialog-kicker { margin: 0 0 .25rem; color: #767d76; font-family: var(--font-mono); font-size: .65rem; letter-spacing: .08em; text-transform: uppercase; }
+		.project-name { margin: 0; color: #171917; font: 800 clamp(1.2rem, 2vw, 1.65rem)/1.2 var(--font-sans); }
+		.delete-project { border: 1px solid #e4caca; background: #fff; color: #9f3030; padding: .55rem .75rem; font-size: .72rem; }
+		.pipe-stack { display: grid; justify-items: center; }
+		.stack-empty { width: 100%; margin: 0; border: 1px dashed #cbd1cb; border-radius: .7rem; background: #fff; padding: 3rem 1rem; color: #747b74; text-align: center; }
+		.pipe-card { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr) auto; gap: 1.15rem; align-items: center; width: 100%; border: 1px solid #dce1dc; border-radius: .8rem; background: #fff; padding: .85rem; box-shadow: 0 2px 8px rgba(20,24,20,.04); }
+		.pipe-preview { display: grid; height: 6.5rem; place-items: center; overflow: hidden; border: 1px solid #dde1dd; border-radius: .5rem; color: #626962; font-size: 2rem; }
+		.pipe-copy { min-width: 0; }
+		.stage-number { color: #729f17; font-family: var(--font-mono); font-size: .66rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+		.pipe-copy h2 { margin: .2rem 0 .4rem; font-size: 1rem; }
+		.pipe-value { display: block; overflow: hidden; margin: 0; color: #6c736c; font-family: var(--font-mono); font-size: .7rem; line-height: 1.5; text-overflow: ellipsis; white-space: nowrap; }
+		.pipe-copy a.pipe-value:hover { color: #4f7d00; }
+		.pipe-actions { display: flex; gap: .3rem; }
+		.icon-button { display: grid; width: 2.2rem; height: 2.2rem; place-items: center; border: 1px solid #d8ddd8; border-radius: .45rem; background: #fff; color: #555d55; }
+		.icon-button:hover { border-color: #96ad68; color: #171917; }
+		.icon-button:disabled { opacity: .35; }
+		.icon-button.danger { color: #a12f2f; }
+		.pipe-connector { display: grid; width: 2rem; height: 2.5rem; place-items: center; color: #788078; }
+		.add-pipe { width: 100%; margin-top: 1rem; border: 1px dashed #9ba59b; background: #fff; color: #333933; padding: .85rem; }
+		.add-pipe:hover { border-color: #74a900; background: #f7ffe8; }
+		.empty-state { display: grid; justify-items: center; width: min(100%, 42rem); margin: 6rem auto 0; color: #6c736c; text-align: center; }
+		.empty-state > i { font-size: 3rem; color: #91b94a; }
+		.empty-state p { max-width: 34rem; line-height: 1.6; }
+		.empty-state .new-project { min-height: 2.7rem; }
+		.pipe-dialog { position: fixed; inset: 0; width: min(34rem, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); margin: auto; border: 1px solid #d8ddd8; border-radius: .85rem; padding: 0; overflow: auto; box-shadow: 0 22px 70px rgba(16,20,16,.2); }
+		.pipe-dialog::backdrop { background: rgba(16,20,16,.35); backdrop-filter: blur(3px); }
+		.pipe-dialog form { display: grid; gap: 1rem; padding: 1.25rem; }
+		.dialog-head { display: flex; align-items: start; justify-content: space-between; }
+		.dialog-head h2 { margin: 0; font-size: 1.35rem; }
+		.pipe-dialog label > span, .pipe-dialog legend { display: block; margin-bottom: .4rem; color: #555d55; font-size: .72rem; font-weight: 800; }
+		.text-input { width: 100%; border: 1px solid #cfd5cf; border-radius: .5rem; background: #fff; padding: .7rem .75rem; color: #171917; font: 500 .82rem/1.3 var(--font-sans); }
+		.pipe-dialog fieldset { margin: 0; border: 0; padding: 0; }
+		.type-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: .45rem; }
+		.type-option { position: relative; display: grid; min-height: 4.3rem; place-items: center; gap: .2rem; border: 1px solid #d5dad5; border-radius: .55rem; color: #555d55; font-size: .7rem; text-align: center; }
+		.type-option input { position: absolute; opacity: 0; }
+		.type-option:has(input:checked) { border-color: #74a900; background: #efffd2; color: #243000; box-shadow: inset 0 0 0 1px #74a900; }
+		.type-option i { font-size: 1.25rem; }
+		.type-option > span { margin: 0 !important; }
+		.pick-row { display: flex; align-items: center; gap: .8rem; color: #6b726b; font-size: .72rem; }
+		.primary-button, .secondary-button { border: 1px solid #cfd5cf; padding: .65rem .9rem; }
+		.primary-button { border-color: #171917; background: #171917; color: #fff; }
+		.secondary-button { background: #fff; color: #333933; }
+		.dialog-actions { display: flex; justify-content: end; gap: .5rem; margin-top: .25rem; }
+		.folder-note { margin: -.2rem 0 0; color: #747b74; font-size: .7rem; line-height: 1.5; }
+		.focus-ring:focus-visible { outline: 3px solid rgba(116,169,0,.32); outline-offset: 2px; }
+		[hidden] { display: none !important; }
+		@media (max-width: 720px) { .pipe-page { padding-inline: 1rem; } .project-strip-wrap { grid-template-columns: 1fr; } .create-actions { grid-template-columns: 1fr 1fr; } .pipe-card { grid-template-columns: 5rem minmax(0,1fr); } .pipe-preview { height: 5rem; } .pipe-actions { grid-column: 1 / -1; justify-self: end; } .type-grid { grid-template-columns: repeat(2, 1fr); } .delete-project span { display: none; } }
+	</style>
+</Layout>

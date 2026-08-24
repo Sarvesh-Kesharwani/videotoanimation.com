@@ -1,6 +1,7 @@
 ---
 	const {
 		active = '',
+		page = '',
 		showProjects = true,
 	} = Astro.props;
 
@@ -58,6 +59,14 @@ const grokSteps = [
 	</nav>
 
 	<div class="pipeline-actions">
+		<a
+			class:list={['settings-button pipe-page-button focus-ring', { active: page === 'project-pipeline' }]}
+			href="/project-pipeline/"
+			aria-label="Open project pipeline"
+			title="Project pipeline"
+		>
+			<i class="ph ph-flow-arrow" aria-hidden="true"></i>
+		</a>
 		<div class="pipeline-settings">
 		<button
 			class="settings-button focus-ring"
@@ -322,6 +331,45 @@ const grokSteps = [
 				return baseHandle?.getDirectoryHandle('anim-projects', { create });
 			},
 		};
+
+		// Preserve ordinary in-progress controls on every pipeline page. Complex
+		// canvas stages can layer their own model serializer on top of this.
+		const stageDraftKey = () => {
+			const project = window.SpriteAnimProject.getActiveProject() || 'default';
+			const cycle = window.SpriteAnimProject.getActiveCycle() || 'default';
+			return `spriteanim-stage-controls-v1::${location.pathname}::${encodeURIComponent(project)}::${encodeURIComponent(cycle)}`;
+		};
+		const stageControls = () => [...document.querySelectorAll('main input, main select, main textarea')].filter((control) => {
+			const type = (control.getAttribute('type') || '').toLowerCase();
+			return !['file', 'password', 'hidden', 'button', 'submit'].includes(type) && !control.closest('[data-frame-id]');
+		});
+		const controlFingerprint = (control) => {
+			const dataKey = [...control.attributes].find((attribute) => attribute.name.startsWith('data-'))?.name || '';
+			return [control.tagName, control.getAttribute('type') || '', control.getAttribute('name') || '', control.getAttribute('aria-label') || '', dataKey].join('|');
+		};
+		const saveStageControls = () => {
+			try {
+				const controls = stageControls().map((control) => ({ fingerprint: controlFingerprint(control), value: control.value, checked: 'checked' in control ? control.checked : undefined }));
+				localStorage.setItem(stageDraftKey(), JSON.stringify({ controls, savedAt: Date.now() }));
+			} catch {}
+		};
+		const restoreStageControls = () => {
+			let draft;
+			try { draft = JSON.parse(localStorage.getItem(stageDraftKey()) || 'null'); } catch { return; }
+			if (!Array.isArray(draft?.controls)) return;
+			stageControls().forEach((control, index) => {
+				const saved = draft.controls[index];
+				if (!saved || saved.fingerprint !== controlFingerprint(control)) return;
+				if ('checked' in control && typeof saved.checked === 'boolean') control.checked = saved.checked;
+				if (typeof saved.value === 'string') control.value = saved.value;
+			});
+		};
+		window.SpriteAnimDrafts = { saveControls: saveStageControls, restoreControls: restoreStageControls, getKey: stageDraftKey };
+		document.addEventListener('input', (event) => { if (event.target?.closest?.('main')) saveStageControls(); });
+		document.addEventListener('change', (event) => { if (event.target?.closest?.('main')) saveStageControls(); });
+		window.addEventListener('beforeunload', saveStageControls);
+		if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', restoreStageControls, { once: true });
+		else restoreStageControls();
 
 		if (!customElements.get('project-rail')) {
 			customElements.define('project-rail', class ProjectRail extends HTMLElement {
@@ -1038,6 +1086,16 @@ const grokSteps = [
 	.settings-button svg {
 		width: 1.15rem;
 		height: 1.15rem;
+	}
+
+	.settings-button i {
+		font-size: 1.2rem;
+	}
+
+	.pipe-page-button.active {
+		border-color: #74a900;
+		background: #a8ee19;
+		color: #111;
 	}
 
 	.pipeline-settings:hover .settings-button,

@@ -3,199 +3,567 @@
 > astro dev --host 127.0.0.1 --port 4321
 
 [vite] connected.
-[2m10:18:18[22m [34m[types][39m Generated [2m4ms[22m
-[2m10:18:18[22m [34m[vite][39m Re-optimizing dependencies because vite config has changed
-[42m[1m astro [22m[49m [32mv6.4.2[39m [2mready in[22m 6796 [2mms[22m
-[2m┃[22m Local    [36mhttp://127.0.0.1:4321/[39m
-[2m10:18:18[22m [32mwatching for file changes...[39m
-[2m10:18:22[22m [34m[200][39m / [2m144ms[22m
-[2m10:18:22[22m [34m[200][39m / [2m144ms[22m
-[2m10:18:22[22m [34m[200][39m / [2m146ms[22m
-[2m10:18:39[22m [34m[200][39m / [2m26ms[22m
-[2m10:18:48[22m [34m[200][39m /frame-sequencer/ [2m82ms[22m
-[2m10:20:41[22m [34m[200][39m /frame-grid/ [2m47ms[22m
-[2m10:23:01[22m [34m[200][39m / [2m13ms[22m
-[2m10:23:02[22m [34m[vite][39m [32m✨ new dependencies optimized: [33mgifenc[32m[39m
-[2m10:23:02[22m [34m[vite][39m [32m✨ optimized dependencies changed. reloading[39m
-[2m10:23:02[22m [34m[200][39m / [2m18ms[22m
-[2m10:23:02[22m [34m[200][39m /frame-sequencer/ [2m12ms[22m
-[2m10:23:02[22m [34m[200][39m /frame-grid/ [2m10ms[22m
-[2m10:23:04[22m [34m[200][39m /frame-grid/ [2m11ms[22m
-[2m10:23:09[22m [34m[200][39m /frame-sequencer/ [2m8ms[22m
-[2m10:23:59[22m Configuration file updated. Restarting...
-[vite] connected.
-[2m10:24:04[22m [34m[vite][39m Re-optimizing dependencies because vite config has changed
-[2m10:24:04[22m [34m[vite][39m server restarted.
-[2m10:24:06[22m [34m[200][39m /frame-sequencer/ [2m114ms[22m
-[2m10:24:06[22m [34m[200][39m /frame-grid/ [2m147ms[22m
-[2m10:24:06[22m [34m[200][39m / [2m58ms[22m
-[2m10:24:07[22m [34m[vite][39m [32m✨ new dependencies optimized: [33mgifenc[32m[39m
-[2m10:24:07[22m [34m[vite][39m [32m✨ optimized dependencies changed. reloading[39m
-[2m10:24:07[22m [34m[200][39m / [2m9ms[22m
-[2m10:24:07[22m [34m[200][39m /frame-grid/ [2m12ms[22m
-[2m10:24:08[22m [34m[200][39m /frame-sequencer/ [2m13ms[22m
-[2m10:24:45[22m [34m[watch][39m src/pages/frame-sequencer.astro
-[2m10:24:45[22m [34m[200][39m /frame-grid/ [2m33ms[22m
-[2m10:24:46[22m [34m[200][39m / [2m12ms[22m
-[2m10:24:46[22m [34m[200][39m /frame-sequencer/ [2m36ms[22m
-[2m10:24:51[22m [34m[watch][39m src/pages/frame-grid.astro
-[2m10:24:51[22m [34m[200][39m /frame-sequencer/ [2m15ms[22m
-[2m10:24:52[22m [34m[200][39m / [2m16ms[22m
-[2m10:24:52[22m [34m[200][39m /frame-grid/ [2m40ms[22m
-[2m10:25:39[22m [34m[watch][39m src/pages/frame-grid.astro
-[2m10:25:39[22m [34m[200][39m /frame-sequencer/ [2m22ms[22m
-[2m10:25:40[22m [34m[200][39m / [2m15ms[22m
-[2m10:25:40[22m [34m[200][39m /frame-grid/ [2m74ms[22m
-[2m10:26:02[22m [34m[watch][39m src/pages/frame-sequencer.astro
-[2m10:26:02[22m [34m[200][39m /frame-grid/ [2m14ms[22m
-[2m10:26:03[22m [34m[200][39m /frame-sequencer/ [2m51ms[22m
-[2m10:26:03[22m [34m[200][39m / [2m24ms[22m
-[2m10:26:10[22m [34m[200][39m /frame-grid/ [2m6ms[22m
-[2m10:26:20[22m [34m[200][39m /frame-sequencer/ [2m6ms[22m
-[2m10:26:26[22m [34m[200][39m /frame-grid/ [2m8ms[22m
-[2m10:27:37[22m [34m[watch][39m src/pages/frame-grid.astro
-[2m10:27:38[22m [34m[200][39m /frame-sequencer/ [2m19ms[22m
-[2m10:27:38[22m [34m[200][39m /frame-grid/ [2m30ms[22m
-[2m10:27:38[22m [34m[200][39m /frame-sequencer/ [2m10ms[22m
-[2m10:27:38[22m [34m[200][39m /frame-grid/ [2m5ms[22m
-[2m10:27:39[22m [34m[200][39m / [2m9ms[22m
-[2m10:28:50[22m [34m[watch][39m src/pages/frame-sequencer.astro
-[2m10:28:50[22m [34m[200][39m /frame-grid/ [2m12ms[22m
-[2m10:28:51[22m [34m[200][39m /frame-sequencer/ [2m30ms[22m
-[2m10:28:51[22m [34m[200][39m /frame-grid/ [2m11ms[22m
-[2m10:28:51[22m [34m[200][39m /frame-sequencer/ [2m31ms[22m
-[2m10:28:51[22m [34m[200][39m / [2m15ms[22m
-[2m10:29:16[22m [34m[200][39m /frame-sequencer/ [2m10ms[22m
-[2m10:31:50[22m [34m[watch][39m /src/pages/frame-sequencer.astro?astro&type=style&index=0&lang.css
-[2m10:31:50[22m [34m[watch][39m src/pages/frame-sequencer.astro
+19:57:19 [types] Generated 1ms
+19:57:19 [vite] Re-optimizing dependencies because vite config has changed
+ astro  v6.4.2 ready in 3596 ms
+┃ Local    http://127.0.0.1:4321/
+19:57:19 watching for file changes...
+19:57:20 [200] /sprite-extractor/ 25ms
+19:57:21 [200] / 11ms
+19:58:17 [watch] src/pages/sprite-extractor.astro
+19:58:18 [200] /sprite-extractor/ 15ms
+19:58:19 [watch] src/pages/sprite-extractor.astro
+19:58:19 [200] /sprite-extractor/ 15ms
+19:58:41 [watch] src/pages/sprite-extractor.astro
+19:58:41 [watch] src/pages/sprite-extractor.astro
+19:58:41 [200] /sprite-extractor/ 12ms
+19:58:59 [200] /sprite-extractor/ 3ms
+19:59:27 [200] /frame-sequencer/ 20ms
+20:00:14 [200] /play-animations/ 16ms
+20:00:14 [vite] ✨ new dependencies optimized: gifenc
+20:00:14 [vite] ✨ optimized dependencies changed. reloading
+20:00:14 [200] /play-animations/ 5ms
+20:00:22 [200] /frame-sequencer/ 5ms
+20:01:55 [200] /play-animations/ 6ms
+20:09:12 [200] /sprite-extractor/ 4ms
+20:10:04 [200] /frame-sequencer/ 7ms
+20:11:27 [200] /sprite-extractor/ 5ms
+20:11:30 [200] /sprite-extractor/ 2ms
+20:12:47 [200] /frame-sequencer/ 4ms
+20:13:12 [200] /sprite-extractor/ 5ms
+20:13:29 [200] /frame-sequencer/ 4ms
+20:14:02 [200] /play-animations/ 4ms
+20:14:51 [200] /sprite-extractor/ 6ms
+20:15:09 [200] /frame-sequencer/ 4ms
+20:17:05 [200] /sprite-extractor/ 5ms
+20:24:20 [200] /sprite-extractor/ 6ms
+20:24:37 [200] /frame-sequencer/ 7ms
+20:26:22 [200] /play-animations/ 4ms
+20:26:47 [200] /sprite-extractor/ 6ms
+20:27:00 [200] /frame-sequencer/ 3ms
+20:29:49 [200] /sprite-extractor/ 5ms
+20:30:04 [200] /frame-sequencer/ 9ms
+20:31:08 [200] /sprite-extractor/ 4ms
+20:33:17 [200] /play-animations/ 2ms
+20:33:19 [200] /frame-sequencer/ 3ms
+20:37:25 [watch] src/pages/frame-sequencer.astro
+20:37:26 [200] /frame-sequencer/ 35ms
+20:37:54 [watch] src/pages/frame-sequencer.astro
+20:37:54 [200] /frame-sequencer/ 37ms
+20:38:11 [200] /sprite-extractor/ 3ms
+20:38:23 [200] /frame-sequencer/ 2ms
+20:38:24 [watch] /src/pages/frame-sequencer.astro?astro&type=style&index=0&lang.css
+20:38:24 [watch] src/pages/frame-sequencer.astro
 [vite] program reload
-[2m10:32:05[22m [34m[watch][39m src/pages/frame-sequencer.astro
-[2m10:32:06[22m [34m[200][39m /frame-grid/ [2m51ms[22m
-[2m10:32:06[22m [34m[200][39m /frame-grid/ [2m36ms[22m
-[2m10:32:06[22m [34m[200][39m /frame-sequencer/ [2m61ms[22m
-[2m10:32:06[22m [34m[200][39m /frame-sequencer/ [2m60ms[22m
-[2m10:32:06[22m [34m[200][39m / [2m30ms[22m
-[2m10:32:20[22m [34m[watch][39m src/pages/frame-sequencer.astro
-[2m10:32:20[22m [34m[200][39m /frame-grid/ [2m21ms[22m
-[2m10:32:21[22m [34m[200][39m /frame-grid/ [2m16ms[22m
-[2m10:32:21[22m [34m[200][39m / [2m13ms[22m
-[2m10:32:21[22m [34m[200][39m /frame-sequencer/ [2m63ms[22m
-[2m10:32:21[22m [34m[200][39m /frame-sequencer/ [2m64ms[22m
-[2m10:33:16[22m [34m[watch][39m src/pages/frame-sequencer.astro
-[2m10:33:16[22m [34m[200][39m /frame-grid/ [2m13ms[22m
-[2m10:33:17[22m [34m[200][39m /frame-grid/ [2m9ms[22m
-[2m10:33:17[22m [34m[200][39m /frame-sequencer/ [2m47ms[22m
-[2m10:33:17[22m [34m[200][39m /frame-sequencer/ [2m48ms[22m
-[2m10:33:17[22m [34m[200][39m / [2m12ms[22m
-[2m10:33:42[22m [34m[200][39m /frame-sequencer/ [2m7ms[22m
-[2m10:34:03[22m [34m[watch][39m src/pages/frame-sequencer.astro
-[2m10:34:04[22m [34m[200][39m /frame-sequencer/ [2m33ms[22m
-[2m10:34:04[22m [34m[200][39m /frame-sequencer/ [2m7ms[22m
-[2m10:34:04[22m [34m[200][39m /frame-grid/ [2m19ms[22m
-[2m10:34:04[22m [34m[200][39m /frame-grid/ [2m4ms[22m
-[2m10:34:05[22m [34m[200][39m / [2m13ms[22m
-[2m10:34:09[22m [34m[200][39m /frame-grid/ [2m7ms[22m
-[2m10:34:39[22m [34m[200][39m /frame-sequencer/ [2m8ms[22m
-[2m10:36:06[22m [34m[watch][39m src/pages/frame-sequencer.astro
-[2m10:36:06[22m [34m[200][39m /frame-grid/ [2m4ms[22m
-[2m10:36:06[22m [34m[200][39m /frame-sequencer/ [2m17ms[22m
-[2m10:36:06[22m [34m[200][39m /frame-sequencer/ [2m18ms[22m
-[2m10:36:06[22m [34m[200][39m /frame-grid/ [2m2ms[22m
-[2m10:36:07[22m [34m[200][39m / [2m3ms[22m
-[2m10:36:33[22m [34m[200][39m /frame-sequencer/ [2m1ms[22m
-[2m10:37:11[22m [34m[watch][39m src/pages/frame-sequencer.astro
-[2m10:37:11[22m [34m[200][39m /frame-grid/ [2m6ms[22m
-[2m10:37:11[22m [34m[200][39m /frame-sequencer/ [2m15ms[22m
-[2m10:37:11[22m [34m[200][39m /frame-sequencer/ [2m16ms[22m
-[2m10:37:11[22m [34m[200][39m /frame-grid/ [2m3ms[22m
-[2m10:37:12[22m [34m[200][39m / [2m3ms[22m
-[2m10:37:21[22m [34m[200][39m /frame-sequencer/ [2m1ms[22m
-[2m10:37:33[22m [34m[200][39m /frame-sequencer/ [2m1ms[22m
-[2m10:38:38[22m [34m[watch][39m src/pages/frame-sequencer.astro
-[2m10:38:38[22m [34m[200][39m /frame-sequencer/ [2m26ms[22m
-[2m10:38:38[22m [34m[200][39m /frame-sequencer/ [2m10ms[22m
-[2m10:38:39[22m [34m[200][39m /frame-grid/ [2m5ms[22m
-[2m10:38:39[22m [34m[200][39m /frame-grid/ [2m10ms[22m
-[2m10:38:39[22m [34m[200][39m / [2m19ms[22m
-[2m10:38:50[22m [34m[watch][39m src/pages/frame-sequencer.astro
-[2m10:38:50[22m [34m[200][39m / [2m13ms[22m
-[2m10:38:51[22m [34m[200][39m /frame-grid/ [2m10ms[22m
-[2m10:38:51[22m [34m[200][39m /frame-sequencer/ [2m32ms[22m
-[2m10:38:51[22m [34m[200][39m /frame-sequencer/ [2m33ms[22m
-[2m10:39:04[22m [34m[200][39m /frame-grid/ [2m7ms[22m
-[2m10:39:29[22m [34m[watch][39m src/pages/frame-sequencer.astro
-[2m10:39:29[22m [34m[200][39m /frame-grid/ [2m5ms[22m
-[2m10:39:29[22m [34m[200][39m /frame-sequencer/ [2m12ms[22m
-[2m10:39:29[22m [34m[200][39m / [2m4ms[22m
-[2m10:39:29[22m [34m[200][39m /frame-sequencer/ [2m2ms[22m
-[2m10:39:59[22m [34m[200][39m /frame-sequencer/ [2m6ms[22m
-[2m10:41:40[22m [34m[watch][39m src/pages/frame-sequencer.astro
-[2m10:41:40[22m [34m[200][39m /frame-grid/ [2m10ms[22m
-[2m10:41:40[22m [34m[200][39m /frame-sequencer/ [2m20ms[22m
-[2m10:41:40[22m [34m[200][39m /frame-sequencer/ [2m6ms[22m
-[2m10:41:41[22m [34m[200][39m / [2m7ms[22m
-[2m10:42:03[22m [34m[200][39m /frame-sequencer/ [2m8ms[22m
-[2m10:43:44[22m [34m[watch][39m src/pages/frame-sequencer.astro
-[2m10:43:45[22m [34m[200][39m /frame-grid/ [2m16ms[22m
-[2m10:43:45[22m [34m[200][39m /frame-sequencer/ [2m32ms[22m
-[2m10:43:45[22m [34m[200][39m /frame-sequencer/ [2m33ms[22m
-[2m10:44:05[22m [34m[watch][39m src/pages/frame-sequencer.astro
-[2m10:44:05[22m [34m[200][39m /frame-grid/ [2m16ms[22m
-[2m10:44:06[22m [34m[200][39m /frame-sequencer/ [2m44ms[22m
-[2m10:44:06[22m [34m[200][39m /frame-sequencer/ [2m17ms[22m
-[2m10:44:55[22m [34m[watch][39m src/pages/frame-sequencer.astro
-[2m10:44:56[22m [34m[200][39m /frame-grid/ [2m15ms[22m
-[2m10:44:56[22m [34m[200][39m /frame-sequencer/ [2m44ms[22m
-[2m10:44:56[22m [34m[200][39m /frame-sequencer/ [2m45ms[22m
-[2m10:45:29[22m [34m[200][39m /frame-sequencer/ [2m9ms[22m
-[2m10:47:04[22m [34m[watch][39m src/pages/frame-sequencer.astro
-[2m10:47:04[22m [34m[200][39m /frame-sequencer/ [2m40ms[22m
-[2m10:47:04[22m [34m[200][39m /frame-grid/ [2m7ms[22m
-[2m10:47:05[22m [34m[200][39m /frame-sequencer/ [2m8ms[22m
-[2m10:47:27[22m [34m[200][39m /frame-sequencer/ [2m9ms[22m
-[2m10:50:49[22m [34m[watch][39m src/pages/frame-sequencer.astro
-[2m10:50:50[22m [34m[200][39m /frame-grid/ [2m17ms[22m
-[2m10:50:50[22m [34m[200][39m /frame-sequencer/ [2m41ms[22m
-[2m10:50:50[22m [34m[200][39m /frame-sequencer/ [2m42ms[22m
-[2m10:51:14[22m [34m[watch][39m src/pages/frame-grid.astro
-[2m10:51:14[22m [34m[200][39m /frame-sequencer/ [2m17ms[22m
-[2m10:51:14[22m [34m[200][39m /frame-sequencer/ [2m6ms[22m
-[2m10:51:15[22m [34m[200][39m /frame-grid/ [2m31ms[22m
-[2m10:51:40[22m [34m[watch][39m src/pages/frame-grid.astro
-[2m10:51:40[22m [34m[200][39m /frame-sequencer/ [2m16ms[22m
-[2m10:51:41[22m [34m[200][39m /frame-sequencer/ [2m13ms[22m
-[2m10:51:41[22m [34m[200][39m /frame-grid/ [2m28ms[22m
-[2m10:52:45[22m [34m[watch][39m src/pages/frame-grid.astro
-[2m10:52:45[22m [34m[200][39m /frame-sequencer/ [2m13ms[22m
-[2m10:52:45[22m [34m[200][39m /frame-sequencer/ [2m9ms[22m
-[2m10:52:46[22m [34m[200][39m /frame-grid/ [2m26ms[22m
-[2m10:53:08[22m [34m[watch][39m src/pages/frame-grid.astro
-[2m10:53:08[22m [34m[200][39m /frame-sequencer/ [2m12ms[22m
-[2m10:53:09[22m [34m[200][39m /frame-sequencer/ [2m8ms[22m
-[2m10:53:09[22m [34m[200][39m /frame-grid/ [2m33ms[22m
-[2m10:53:21[22m [34m[watch][39m src/pages/frame-grid.astro
-[2m10:53:21[22m [34m[200][39m /frame-sequencer/ [2m14ms[22m
-[2m10:53:21[22m [34m[200][39m /frame-sequencer/ [2m8ms[22m
-[2m10:53:22[22m [34m[200][39m /frame-grid/ [2m27ms[22m
-[2m10:53:38[22m [34m[watch][39m src/pages/frame-sequencer.astro
-[2m10:53:38[22m [34m[200][39m /frame-sequencer/ [2m25ms[22m
-[2m10:53:38[22m [34m[200][39m /frame-grid/ [2m8ms[22m
-[2m10:53:38[22m [34m[200][39m /frame-sequencer/ [2m22ms[22m
-[2m10:53:52[22m [34m[200][39m /frame-sequencer/ [2m8ms[22m
-[2m10:54:01[22m [34m[200][39m /frame-sequencer/ [2m12ms[22m
-[2m10:55:02[22m [34m[200][39m /frame-grid/ [2m8ms[22m
-[2m10:55:23[22m [34m[watch][39m src/pages/frame-grid.astro
-[2m10:55:23[22m [34m[watch][39m src/pages/frame-sequencer.astro
-[2m10:55:23[22m [34m[200][39m /frame-grid/ [2m44ms[22m
-[2m10:55:23[22m [34m[200][39m /frame-grid/ [2m17ms[22m
-[2m10:55:24[22m [34m[200][39m /frame-sequencer/ [2m24ms[22m
-[2m10:55:41[22m [34m[200][39m /frame-grid/ [2m8ms[22m
-[2m10:55:41[22m [34m[200][39m /frame-sequencer/ [2m12ms[22m
-[2m10:56:11[22m [34m[watch][39m src/pages/frame-grid.astro
-[2m10:56:11[22m [34m[watch][39m src/pages/frame-sequencer.astro
-[2m10:56:11[22m [34m[200][39m /frame-sequencer/ [2m32ms[22m
-[2m10:56:11[22m [34m[200][39m /frame-sequencer/ [2m17ms[22m
-[2m10:56:12[22m [34m[200][39m /frame-grid/ [2m30ms[22m
-[2m10:56:20[22m [34m[200][39m /frame-grid/ [2m9ms[22m
-[2m10:56:20[22m [34m[200][39m /frame-sequencer/ [2m7ms[22m
-[2m10:56:25[22m [34m[200][39m /frame-sequencer/ [2m5ms[22m
+20:41:23 [watch] src/pages/frame-sequencer.astro
+20:41:23 [200] /frame-sequencer/ 41ms
+20:42:06 [200] /play-animations/ 3ms
+20:43:15 [200] /frame-sequencer/ 3ms
+20:44:04 [watch] src/pages/play-animations.astro
+20:44:04 [watch] src/pages/frame-sequencer.astro
+20:44:04 [200] /frame-sequencer/ 31ms
+20:44:18 [200] /sprite-extractor/ 7ms
+20:44:22 [watch] src/pages/play-animations.astro
+20:44:22 [watch] src/pages/frame-sequencer.astro
+20:44:23 [200] /sprite-extractor/ 9ms
+20:45:08 [200] /frame-sequencer/ 29ms
+20:45:09 [200] /play-animations/ 25ms
+20:45:13 [200] /frame-sequencer/ 2ms
+20:45:37 [200] /play-animations/ 3ms
+20:45:46 [200] /frame-sequencer/ 3ms
+20:46:40 [200] /sprite-extractor/ 2ms
+20:47:00 [watch] src/pages/frame-sequencer.astro
+20:47:00 [200] /sprite-extractor/ 4ms
+20:47:08 [200] /frame-sequencer/ 27ms
+20:48:07 [200] /play-animations/ 2ms
+20:48:08 [200] /frame-sequencer/ 2ms
+20:48:13 [200] /play-animations/ 3ms
+20:50:02 [200] /sprite-extractor/ 2ms
+20:50:31 [watch] src/pages/frame-sequencer.astro
+20:50:31 [200] /sprite-extractor/ 6ms
+20:50:44 [200] /frame-sequencer/ 34ms
+21:00:16 [200] /sprite-extractor/ 7ms
+21:00:18 [200] /frame-sequencer/ 2ms
+21:00:19 [200] /play-animations/ 4ms
+21:00:30 [200] /sprite-extractor/ 3ms
+21:00:32 [200] /chat-links/ 26ms
+21:00:34 [200] /chat-links/ 2ms
+21:04:44 [watch] /src/pages/chat-links.astro?astro&type=style&index=0&lang.css
+21:04:45 [200] /chat-links/ 32ms
+21:05:22 [watch] /src/pages/chat-links.astro?astro&type=style&index=0&lang.css
+21:05:22 [200] /chat-links/ 34ms
+21:06:10 [watch] /src/pages/chat-links.astro?astro&type=style&index=0&lang.css
+21:06:10 [200] /chat-links/ 18ms
+21:06:34 [watch] /src/pages/chat-links.astro?astro&type=style&index=0&lang.css
+21:06:34 [200] /chat-links/ 29ms
+21:07:04 [watch] /src/pages/chat-links.astro?astro&type=style&index=0&lang.css
+21:07:04 [200] /chat-links/ 16ms
+21:35:05 [200] /sprite-extractor/ 32ms
+21:35:06 [200] /chat-links/ 5ms
+21:35:48 [200] /sprite-extractor/ 4ms
+21:36:20 [watch] /src/pages/chat-links.astro?astro&type=style&index=0&lang.css
+21:36:20 [200] /sprite-extractor/ 9ms
+21:39:37 [200] /sprite-extractor/ 3ms
+21:39:53 [200] /frame-sequencer/ 3ms
+21:40:04 [200] /sprite-extractor/ 2ms
+21:41:23 [200] /sprite-extractor/ 3ms
+21:41:35 [200] /sprite-extractor/ 4ms
+21:44:06 [200] /sprite-extractor/ 2ms
+21:44:34 [200] /sprite-extractor/ 3ms
+21:44:35 Configuration file updated. Restarting...
+[vite] connected.
+21:44:39 [vite] Re-optimizing dependencies because lockfile has changed
+21:44:39 [vite] server restarted.
+21:44:39 [200] /sprite-extractor/ 47ms
+21:47:03 [watch] src/pages/sprite-extractor.astro
+21:47:04 [200] /sprite-extractor/ 13ms
+21:47:14 [watch] src/pages/sprite-extractor.astro
+21:47:14 [200] /sprite-extractor/ 22ms
+21:47:15 [200] /sprite-extractor/ 2ms
+21:49:19 [200] /frame-sequencer/ 33ms
+21:51:51 [200] /chat-links/ 15ms
+21:51:52 [200] /sprite-extractor/ 2ms
+21:51:53 [200] / 30ms
+21:52:00 [200] /frame-grid/ 26ms
+21:52:00 [vite] ✨ new dependencies optimized: gifuct-js
+21:52:00 [vite] ✨ optimized dependencies changed. reloading
+21:52:00 [200] / 2ms
+21:52:00 [200] /frame-grid/ 2ms
+21:52:04 [200] /frame-grid/ 3ms
+21:53:21 [200] / 3ms
+21:54:18 [watch] /src/components/PipelineHeader.astro?astro&type=style&index=0&lang.css, /src/styles/global.css
+21:54:18 [200] /frame-grid/ 49ms
+21:54:18 [200] /frame-grid/ 49ms
+21:54:19 [200] / 23ms
+21:57:06 [200] / 10ms
+21:57:08 [200] /frame-grid/ 3ms
+22:02:09 [200] /frame-grid/ 2ms
+22:02:27 [watch] src/pages/frame-grid.astro
+22:02:27 [404] /frame-grid/ 10ms
+22:02:27 [404] /frame-grid/ 0ms
+22:02:27 [404] /frame-grid/ 0ms
+22:02:34 [watch] src/pages/frame-grid.astro
+22:02:34 [watch] /src/components/PipelineHeader.astro?astro&type=style&index=0&lang.css, /src/styles/global.css
+22:04:42 [watch] /src/components/PipelineHeader.astro?astro&type=style&index=0&lang.css, /src/styles/global.css
+[vite] program reload
+[vite] An error happened during full reload
+Failed to load url astro:server-app.js (resolved id: astro:server-app.js). Does the file exist?
+Error: Failed to load url astro:server-app.js (resolved id: astro:server-app.js). Does the file exist?
+    at loadAndTransform (file:///D:/SpriteAnim_V2/node_modules/vite/dist/node/chunks/config.js:22739:33)
+22:04:59 [watch] /src/components/PipelineHeader.astro?astro&type=style&index=0&lang.css, /src/styles/global.css
+22:04:59 [watch] src/pages/sprite-extractor.astro
+22:04:59 [watch] src/pages/frame-sequencer.astro
+[vite] program reload
+22:05:08 [watch] src/pages/sprite-extractor.astro
+[vite] program reload
+[vite] program reload
+[vite] program reload
+[vite] program reload
+[vite] program reload
+22:06:24 [watch] /src/pages/index.astro?astro&type=style&index=0&lang.css, /src/styles/global.css
+22:06:40 [200] /gif-to-frame/ 46ms
+22:06:41 [301] /frame-grid/ 3ms
+22:11:24 [301] /frame-grid/ 1ms
+22:11:24 [200] /gif-to-frame/ 4ms
+22:11:24 [vite] ✨ new dependencies optimized: gifenc
+22:11:24 [vite] ✨ optimized dependencies changed. reloading
+22:11:24 [200] /gif-to-frame/ 3ms
+22:11:25 [200] /gif-to-frame/ 2ms
+22:11:35 [200] /gif-to-frame/ 3ms
+22:11:37 [200] /gif-to-frame/ 2ms
+22:17:25 [200] /gif-to-frame/ 5ms
+22:17:47 [watch] src/pages/gif-to-frame.astro
+22:17:47 [200] /gif-to-frame/ 37ms
+22:18:03 [watch] src/pages/gif-to-frame.astro
+22:18:03 [200] /gif-to-frame/ 29ms
+22:18:34 [watch] src/pages/gif-to-frame.astro
+22:18:34 [200] /gif-to-frame/ 23ms
+22:18:43 [watch] src/pages/gif-to-frame.astro
+22:18:43 [200] /gif-to-frame/ 20ms
+22:18:54 [watch] src/pages/gif-to-frame.astro
+22:18:54 [200] /gif-to-frame/ 24ms
+22:19:22 [watch] src/pages/gif-to-frame.astro
+22:19:22 [200] /gif-to-frame/ 16ms
+22:20:00 [watch] src/pages/gif-to-frame.astro
+22:20:00 [200] /gif-to-frame/ 18ms
+22:20:11 [watch] src/pages/gif-to-frame.astro
+22:20:11 [200] /gif-to-frame/ 24ms
+22:20:36 [watch] src/pages/gif-to-frame.astro
+22:20:36 [200] /gif-to-frame/ 23ms
+22:20:49 [200] /gif-to-frame/ 2ms
+22:21:17 [watch] src/pages/gif-to-frame.astro
+22:21:18 [200] /gif-to-frame/ 20ms
+22:21:28 [watch] src/pages/gif-to-frame.astro
+22:21:28 [200] /gif-to-frame/ 25ms
+22:21:36 [watch] src/pages/gif-to-frame.astro
+22:21:37 [200] /gif-to-frame/ 20ms
+22:21:52 [watch] src/pages/gif-to-frame.astro
+22:21:53 [200] /gif-to-frame/ 23ms
+22:22:12 [200] /gif-to-frame/ 2ms
+22:22:34 [200] /gif-to-frame/ 2ms
+22:22:41 [watch] /src/components/PipelineHeader.astro?astro&type=style&index=0&lang.css, /src/styles/global.css
+22:22:41 [watch] src/pages/gif-to-frame.astro
+22:22:41 [200] /gif-to-frame/ 29ms
+22:22:48 [watch] /src/components/PipelineHeader.astro?astro&type=style&index=0&lang.css, /src/styles/global.css
+22:22:48 [200] /gif-to-frame/ 21ms
+22:22:53 [watch] /src/components/PipelineHeader.astro?astro&type=style&index=0&lang.css, /src/styles/global.css
+22:22:53 [200] /gif-to-frame/ 18ms
+22:22:59 [watch] /src/components/PipelineHeader.astro?astro&type=style&index=0&lang.css, /src/styles/global.css
+22:22:59 [200] /gif-to-frame/ 17ms
+22:23:08 [200] /gif-to-frame/ 2ms
+22:23:14 [200] /gif-to-frame/ 2ms
+22:23:52 [watch] src/pages/gif-to-frame.astro
+22:23:52 [200] /gif-to-frame/ 31ms
+22:24:53 [watch] src/pages/gif-to-frame.astro
+22:24:53 [200] /gif-to-frame/ 21ms
+22:24:58 [200] /gif-to-frame/ 2ms
+22:25:23 [watch] src/pages/gif-to-frame.astro
+22:25:23 [200] /gif-to-frame/ 21ms
+22:25:31 [200] /gif-to-frame/ 2ms
+22:25:58 [watch] src/pages/gif-to-frame.astro
+22:25:58 [200] /gif-to-frame/ 20ms
+22:26:23 [watch] src/pages/gif-to-frame.astro
+22:26:23 [200] /gif-to-frame/ 23ms
+22:26:31 [watch] src/pages/gif-to-frame.astro
+22:26:32 [200] /gif-to-frame/ 25ms
+22:26:44 [200] /gif-to-frame/ 2ms
+22:27:31 [200] / 22ms
+22:27:34 [200] /gif-to-frame/ 2ms
+22:28:04 [watch] src/pages/gif-to-frame.astro
+22:28:04 [200] /gif-to-frame/ 20ms
+22:28:13 [200] /gif-to-frame/ 2ms
+22:32:58 [watch] src/pages/gif-to-frame.astro
+22:32:58 [200] /gif-to-frame/ 33ms
+22:33:20 [watch] src/pages/gif-to-frame.astro
+22:33:20 [200] /gif-to-frame/ 25ms
+22:34:22 [watch] src/pages/gif-to-frame.astro
+22:34:22 [200] /gif-to-frame/ 29ms
+22:34:44 [200] /gif-to-frame/ 2ms
+22:35:10 [watch] src/pages/gif-to-frame.astro
+22:35:10 [200] /gif-to-frame/ 22ms
+22:35:21 [200] /gif-to-frame/ 3ms
+22:36:22 [watch] src/pages/gif-to-frame.astro
+22:36:22 [200] /gif-to-frame/ 36ms
+22:36:33 [watch] src/pages/gif-to-frame.astro
+22:36:34 [200] /gif-to-frame/ 26ms
+22:36:46 [200] /gif-to-frame/ 3ms
+22:37:04 [200] /gif-to-frame/ 2ms
+22:38:56 [watch] src/pages/gif-to-frame.astro
+22:38:57 [200] /gif-to-frame/ 30ms
+22:40:37 [watch] src/pages/gif-to-frame.astro
+22:40:37 [200] /gif-to-frame/ 24ms
+22:40:51 [200] /gif-to-frame/ 3ms
+22:41:03 [200] /gif-to-frame/ 2ms
+22:42:03 [watch] src/pages/gif-to-frame.astro
+22:42:03 [200] /gif-to-frame/ 24ms
+22:45:24 [watch] src/pages/gif-to-frame.astro
+22:45:25 [200] /gif-to-frame/ 32ms
+22:45:32 [watch] src/pages/gif-to-frame.astro
+22:45:32 [200] /gif-to-frame/ 20ms
+22:46:08 [watch] src/pages/gif-to-frame.astro
+22:46:09 [200] /gif-to-frame/ 23ms
+22:46:20 [watch] src/pages/gif-to-frame.astro
+22:46:21 [200] /gif-to-frame/ 30ms
+22:46:29 [watch] src/pages/gif-to-frame.astro
+22:46:29 [200] /gif-to-frame/ 26ms
+22:46:58 [watch] src/pages/gif-to-frame.astro
+22:47:00 [200] /gif-to-frame/ 41ms
+22:47:32 [watch] src/pages/gif-to-frame.astro
+22:47:32 [200] /gif-to-frame/ 28ms
+22:48:35 [watch] src/pages/gif-to-frame.astro
+22:48:37 [200] /gif-to-frame/ 45ms
+22:48:49 [watch] src/pages/gif-to-frame.astro
+22:48:49 [200] /gif-to-frame/ 20ms
+22:49:10 [200] /gif-to-frame/ 2ms
+22:51:54 [200] /play-animations/ 8ms
+22:51:54 [200] /frame-sequencer/ 14ms
+22:52:55 [200] /gif-to-frame/ 2ms
+22:55:20 [watch] /src/pages/gif-to-frame.astro?astro&type=style&index=0&lang.css
+22:55:20 [watch] src/pages/gif-to-frame.astro
+[vite] program reload
+22:55:31 [watch] src/pages/gif-to-frame.astro
+22:55:32 [200] /gif-to-frame/ 75ms
+22:55:43 [watch] src/pages/gif-to-frame.astro
+22:55:44 [200] /gif-to-frame/ 34ms
+22:55:52 [watch] src/pages/gif-to-frame.astro
+22:55:53 [200] /gif-to-frame/ 33ms
+22:56:23 [watch] src/pages/gif-to-frame.astro
+22:56:24 [200] /gif-to-frame/ 24ms
+22:56:30 [watch] src/pages/gif-to-frame.astro
+22:56:31 [200] /gif-to-frame/ 24ms
+22:56:56 [watch] src/pages/gif-to-frame.astro
+22:56:57 [200] /gif-to-frame/ 25ms
+22:57:10 [watch] src/pages/gif-to-frame.astro
+22:57:10 [200] /gif-to-frame/ 24ms
+22:57:17 [watch] src/pages/gif-to-frame.astro
+22:57:17 [200] /gif-to-frame/ 25ms
+22:57:39 [200] /gif-to-frame/ 3ms
+22:57:56 [200] /gif-to-frame/ 2ms
+22:59:26 [watch] src/pages/gif-to-frame.astro
+22:59:26 [200] /gif-to-frame/ 25ms
+23:00:36 [200] /gif-to-frame/ 2ms
+23:00:43 [watch] src/pages/gif-to-frame.astro
+23:00:43 [200] /gif-to-frame/ 30ms
+23:01:12 [watch] src/pages/gif-to-frame.astro
+23:01:12 [200] /gif-to-frame/ 39ms
+23:01:19 [watch] src/pages/gif-to-frame.astro
+23:01:20 [200] /gif-to-frame/ 30ms
+23:01:32 [200] /gif-to-frame/ 4ms
+23:03:57 [watch] src/pages/gif-to-frame.astro
+23:03:58 [200] /gif-to-frame/ 48ms
+23:04:30 [200] /gif-to-frame/ 2ms
+23:05:18 [200] /gif-to-frame/ 3ms
+23:07:01 Configuration file updated. Restarting...
+23:07:01 [watch] src/pages/gif-to-frame.astro
+[vite] connected.
+23:07:02 [200] /gif-to-frame/ 113ms
+23:07:05 [vite] Re-optimizing dependencies because vite config has changed
+23:07:05 [vite] server restarted.
+23:07:06 [200] /gif-to-frame/ 48ms
+23:07:06 [vite] ✨ new dependencies optimized: gifuct-js, gifenc
+23:07:06 [vite] ✨ optimized dependencies changed. reloading
+23:07:06 [200] /gif-to-frame/ 3ms
+23:10:10 [200] /sprite-extractor/ 33ms
+23:10:14 [200] /sprite-extractor/ 3ms
+23:10:23 [200] /sprite-extractor/ 2ms
+23:10:36 [200] /sprite-extractor/ 2ms
+23:10:37 [200] /sprite-extractor/ 3ms
+23:11:21 [200] /frame-sequencer/ 29ms
+23:14:30 [200] /sprite-extractor/ 3ms
+23:15:32 [watch] src/pages/frame-sequencer.astro
+23:15:32 [200] /sprite-extractor/ 8ms
+23:15:52 [watch] src/pages/frame-sequencer.astro
+23:15:52 [200] /sprite-extractor/ 6ms
+23:16:08 [watch] src/pages/frame-sequencer.astro
+23:16:08 [200] /sprite-extractor/ 8ms
+23:16:15 [200] /sprite-extractor/ 2ms
+23:16:33 [200] /frame-sequencer/ 29ms
+23:21:26 [watch] src/pages/frame-sequencer.astro
+23:21:28 [200] /frame-sequencer/ 31ms
+23:23:54 [watch] src/pages/frame-sequencer.astro
+23:23:55 [200] /frame-sequencer/ 32ms
+23:28:31 [200] /gif-to-frame/ 4ms
+23:28:34 [200] /chat-links/ 20ms
+23:30:44 [watch] /src/pages/chat-links.astro?astro&type=style&index=0&lang.css
+23:30:44 [watch] src/pages/chat-links.astro
+[vite] program reload
+23:30:59 [watch] /src/pages/chat-links.astro?astro&type=style&index=0&lang.css
+23:31:00 [200] /chat-links/ 60ms
+23:31:42 [watch] /src/pages/chat-links.astro?astro&type=style&index=0&lang.css
+23:31:42 [200] /chat-links/ 41ms
+23:42:26 Configuration file updated. Restarting...
+23:42:27 [watch] /src/components/PipelineHeader.astro?astro&type=style&index=0&lang.css
+23:42:27 [watch] /src/pages/chat-links.astro?astro&type=style&index=0&lang.css
+23:42:27 [watch] src/pages/gif-to-frame.astro
+23:42:27 [watch] src/pages/frame-sequencer.astro
+23:42:27 [watch] src/pages/sprite-extractor.astro
+[vite] connected.
+23:42:28 [200] /chat-links/ 37ms
+23:42:31 [vite] Re-optimizing dependencies because vite config has changed
+23:42:31 [vite] server restarted.
+23:42:32 [200] /chat-links/ 36ms
+23:49:29 Configuration file updated. Restarting...
+[vite] connected.
+23:49:39 [vite] Re-optimizing dependencies because vite config has changed
+23:49:39 [vite] server restarted.
+23:49:41 [200] /chat-links/ 100ms
+23:55:22 [200] /chat-links/ 3ms
+23:55:26 [200] / 29ms
+23:55:30 [200] /gif-to-frame/ 30ms
+23:55:31 [vite] ✨ new dependencies optimized: gifuct-js, gifenc
+23:55:31 [vite] ✨ optimized dependencies changed. reloading
+23:55:31 [200] /gif-to-frame/ 4ms
+23:55:32 [200] /chat-links/ 5ms
+23:55:32 [200] /sprite-extractor/ 23ms
+23:55:33 [200] /chat-links/ 2ms
+23:55:52 [200] /sprite-extractor/ 7ms
+23:55:54 [200] /play-animations/ 28ms
+23:55:55 [200] /gif-to-frame/ 4ms
+23:56:19 [200] /chat-links/ 2ms
+23:56:44 [200] /chat-links/ 2ms
+23:56:49 [200] /sprite-extractor/ 3ms
+23:56:52 [200] /sprite-extractor/ 3ms
+23:56:52 [200] /sprite-extractor/ 3ms
+23:56:53 [200] /sprite-extractor/ 2ms
+23:56:54 [200] /sprite-extractor/ 2ms
+00:04:35 [200] /chat-links/ 14ms
+00:04:36 [200] /gif-to-frame/ 5ms
+00:04:43 [200] /chat-links/ 6ms
+00:05:17 [200] /gif-to-frame/ 3ms
+00:12:05 [200] /frame-sequencer/ 112ms
+00:19:07 [200] /play-animations/ 8ms
+00:19:11 [200] /gif-to-frame/ 3ms
+00:19:12 [200] /gif-to-frame/ 4ms
+00:19:15 [200] /frame-sequencer/ 4ms
+00:19:47 Configuration file updated. Restarting...
+[vite] connected.
+00:19:55 [vite] Re-optimizing dependencies because lockfile has changed
+00:19:55 [vite] server restarted.
+00:19:55 [200] /frame-sequencer/ 40ms
+00:20:31 [200] /sprite-extractor/ 24ms
+00:21:29 [200] /frame-sequencer/ 3ms
+00:22:32 [watch] /src/components/PipelineHeader.astro?astro&type=style&index=0&lang.css
+00:22:32 [200] /frame-sequencer/ 18ms
+00:22:50 [200] /project-pipeline/ 51ms
+00:23:29 [200] /project-pipeline/ 2ms
+00:24:07 [200] /project-pipeline/ 2ms
+00:24:18 [watch] /src/pages/project-pipeline.astro?astro&type=style&index=0&lang.css
+00:24:18 [watch] src/pages/project-pipeline.astro
+[vite] program reload
+00:24:26 [200] /project-pipeline/ 8ms
+00:24:58 [watch] /src/pages/project-pipeline.astro?astro&type=style&index=0&lang.css, /src/styles/global.css
+00:24:58 [200] /project-pipeline/ 89ms
+00:24:58 [200] /frame-sequencer/ 6ms
+00:25:07 [200] /project-pipeline/ 2ms
+00:25:07 [200] /project-pipeline/ 2ms
+00:26:25 [watch] /src/pages/sprite-extractor.astro?astro&type=style&index=0&lang.css
+00:26:25 [watch] src/pages/sprite-extractor.astro
+00:26:41 [watch] src/pages/sprite-extractor.astro
+00:26:41 [200] /project-pipeline/ 10ms
+00:26:41 [200] /frame-sequencer/ 7ms
+00:27:44 [watch] src/pages/sprite-extractor.astro
+00:27:44 [200] /frame-sequencer/ 13ms
+00:27:54 [200] /frame-sequencer/ 3ms
+00:27:55 [watch] src/pages/sprite-extractor.astro
+00:27:55 [200] /frame-sequencer/ 6ms
+00:27:59 [200] /project-pipeline/ 8ms
+00:28:36 [200] /project-pipeline/ 2ms
+00:28:46 [200] /play-animations/ 60ms
+00:28:47 [vite] ✨ new dependencies optimized: gifenc
+00:28:47 [vite] ✨ optimized dependencies changed. reloading
+00:28:47 [200] /play-animations/ 5ms
+00:28:49 [200] /frame-sequencer/ 7ms
+00:28:51 [200] /sprite-extractor/ 22ms
+00:29:04 [watch] /src/pages/sprite-extractor.astro?astro&type=style&index=0&lang.css
+00:29:04 [watch] src/pages/sprite-extractor.astro
+[vite] program reload
+00:29:23 [200] /sprite-extractor/ 137ms
+00:29:44 [watch] src/pages/sprite-extractor.astro
+00:29:44 [200] /sprite-extractor/ 66ms
+00:30:43 [200] /sprite-extractor/ 2ms
+00:31:02 [200] /sprite-extractor/ 5ms
+00:33:35 [200] /sprite-extractor/ 100ms
+00:33:45 [200] /sprite-extractor/ 8ms
+00:34:31 [200] /frame-sequencer/ 10ms
+00:35:41 [watch] src/pages/sprite-extractor.astro
+00:35:41 [200] /frame-sequencer/ 26ms
+00:35:47 [watch] src/pages/sprite-extractor.astro
+00:35:47 [200] /frame-sequencer/ 14ms
+00:39:13 [watch] src/pages/sprite-extractor.astro
+00:39:13 [200] /frame-sequencer/ 12ms
+00:39:24 [watch] src/pages/sprite-extractor.astro
+00:39:24 [200] /frame-sequencer/ 20ms
+00:39:53 [watch] /src/components/PipelineHeader.astro?astro&type=style&index=0&lang.css, /src/styles/global.css
+00:39:54 [200] /frame-sequencer/ 227ms
+00:39:54 [200] /gif-to-frame/ 815ms
+00:39:55 [200] /project-pipeline/ 104ms
+00:40:43 [200] /play-animations/ 8ms
+00:40:43 [200] /frame-sequencer/ 2ms
+00:40:44 [200] /play-animations/ 2ms
+00:40:47 [200] /frame-sequencer/ 2ms
+00:41:04 [200] /frame-sequencer/ 2ms
+00:41:13 [200] /frame-sequencer/ 4ms
+00:41:49 [200] /gif-to-frame/ 4ms
+00:41:49 [vite] ✨ new dependencies optimized: gifuct-js
+00:41:49 [vite] ✨ optimized dependencies changed. reloading
+00:41:49 [200] /gif-to-frame/ 3ms
+00:41:50 [200] /project-pipeline/ 3ms
+00:42:50 [200] /project-pipeline/ 4ms
+00:48:04 [200] /project-pipeline/ 8ms
+00:48:07 [200] /frame-sequencer/ 1023ms
+00:48:14 [200] /frame-sequencer/ 537ms
+00:49:28 [watch] /src/pages/project-pipeline.astro?astro&type=style&index=0&lang.css, /src/styles/global.css
+00:49:28 [200] /frame-sequencer/ 17ms
+00:51:12 [watch] /src/pages/project-pipeline.astro?astro&type=style&index=0&lang.css, /src/styles/global.css
+00:51:12 [200] /frame-sequencer/ 16ms
+00:51:37 [watch] /src/pages/project-pipeline.astro?astro&type=style&index=0&lang.css, /src/styles/global.css
+00:51:37 [200] /frame-sequencer/ 10ms
+00:52:01 [200] /project-pipeline/ 212ms
+00:52:55 [200] /project-pipeline/ 5ms
+00:52:59 [200] /project-pipeline/ 5ms
+00:52:59 [200] /project-pipeline/ 2ms
+00:53:17 [200] /project-pipeline/ 3ms
+00:53:17 [200] /project-pipeline/ 2ms
+00:53:59 [watch] /src/pages/project-pipeline.astro?astro&type=style&index=0&lang.css, /src/styles/global.css
+00:53:59 [200] /frame-sequencer/ 8ms
+00:54:18 [200] /project-pipeline/ 51ms
+00:54:19 [200] /project-pipeline/ 2ms
+00:54:51 [watch] /src/pages/project-pipeline.astro?astro&type=style&index=0&lang.css, /src/styles/global.css
+00:54:51 [200] /frame-sequencer/ 5ms
+00:55:06 [200] /project-pipeline/ 66ms
+00:55:08 [200] /project-pipeline/ 2ms
+00:55:31 [watch] /src/pages/project-pipeline.astro?astro&type=style&index=0&lang.css, /src/styles/global.css
+00:55:31 [200] /project-pipeline/ 57ms
+00:55:32 [200] /frame-sequencer/ 22ms
+00:55:47 [200] /project-pipeline/ 2ms
+00:55:48 [200] /project-pipeline/ 2ms
+00:56:07 [watch] /src/pages/project-pipeline.astro?astro&type=style&index=0&lang.css, /src/styles/global.css
+00:56:08 [200] /frame-sequencer/ 8ms
+00:56:34 [200] /frame-sequencer/ 3ms
+00:56:35 [200] /gif-to-frame/ 3ms
+00:56:37 [200] /project-pipeline/ 39ms
+00:56:56 [200] /play-animations/ 2ms
+00:57:06 [200] /gif-to-frame/ 2ms
+00:57:08 [200] /project-pipeline/ 4ms
+00:57:48 [200] /play-animations/ 3ms
+00:57:57 [200] /project-pipeline/ 3ms
+00:59:00 [watch] /src/pages/project-pipeline.astro?astro&type=style&index=0&lang.css, /src/styles/global.css
+00:59:00 [200] /project-pipeline/ 67ms
+01:00:09 [watch] /src/pages/project-pipeline.astro?astro&type=style&index=0&lang.css, /src/styles/global.css
+01:00:10 [200] /project-pipeline/ 66ms
+01:00:30 [200] /project-pipeline/ 3ms
+01:00:33 [200] /project-pipeline/ 5ms
+01:01:04 [watch] /src/pages/project-pipeline.astro?astro&type=style&index=0&lang.css, /src/styles/global.css
+01:01:05 [200] /project-pipeline/ 57ms
+01:01:19 [200] /project-pipeline/ 2ms
+01:01:20 [200] /project-pipeline/ 4ms
+01:01:40 [200] /project-pipeline/ 3ms
+01:09:19 [200] /frame-sequencer/ 23ms
+01:09:23 [200] /frame-sequencer/ 8ms
+01:09:31 [200] /frame-sequencer/ 6ms
+01:16:41 [watch] src/pages/frame-sequencer.astro
+01:16:42 [200] /frame-sequencer/ 211ms
+01:17:12 [watch] src/pages/frame-sequencer.astro
+01:17:12 [200] /frame-sequencer/ 104ms
+01:17:53 [watch] src/pages/frame-sequencer.astro
+01:17:54 [200] /frame-sequencer/ 75ms
+01:18:02 [watch] src/pages/frame-sequencer.astro
+01:18:02 [200] /frame-sequencer/ 41ms
+01:18:33 [200] /frame-sequencer/ 3ms
+01:35:25 [200] /frame-sequencer/ 6ms
+01:55:36 [200] /frame-sequencer/ 6ms
+09:14:05 [200] /frame-sequencer/ 5ms
+09:27:24 [200] /gif-to-frame/ 30ms
+09:27:28 [200] /chat-links/ 45ms
+09:27:29 [200] /sprite-extractor/ 107ms
+09:29:10 [200] /gif-to-frame/ 2ms
+09:29:24 [200] /project-pipeline/ 8ms
+09:29:27 [200] /gif-to-frame/ 4ms
+09:38:26 [200] /chat-links/ 2ms
+09:38:26 [200] /sprite-extractor/ 3ms
+09:38:31 [200] /sprite-extractor/ 2ms
+09:38:40 [200] /sprite-extractor/ 2ms
+09:38:47 [200] /sprite-extractor/ 3ms
+09:39:31 [200] /sprite-extractor/ 3ms
+09:39:42 [200] /frame-sequencer/ 3ms
+09:41:54 [200] /play-animations/ 3ms
+09:42:05 [200] /gif-to-frame/ 3ms
+09:42:06 [200] /sprite-extractor/ 4ms
+09:47:25 [200] /play-animations/ 4ms
+09:48:21 [200] /sprite-extractor/ 3ms
+09:48:37 [200] /frame-sequencer/ 6ms
+09:53:14 [200] /play-animations/ 6ms
+09:58:39 [200] /sprite-extractor/ 7ms
+09:58:43 [200] /sprite-extractor/ 11ms
+09:58:51 [200] /sprite-extractor/ 6ms
+10:00:26 [200] /gif-to-frame/ 7ms
+10:02:20 [200] /frame-sequencer/ 5ms
+10:02:20 [200] /sprite-extractor/ 5ms
+10:02:32 [200] /frame-sequencer/ 7ms
+10:11:40 [200] /gif-to-frame/ 6ms
+10:14:48 [200] /play-animations/ 4ms
+10:15:17 [200] /chat-links/ 10ms
+10:15:18 [200] /sprite-extractor/ 5ms
+10:15:32 [200] /frame-sequencer/ 8ms
+11:59:50 [200] / 299ms
+22:25:01 [200] /frame-sequencer/ 338ms
